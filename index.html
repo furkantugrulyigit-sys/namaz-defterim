@@ -205,7 +205,7 @@ const yeniAc=()=>{$('ndb').innerHTML=NEWS.map(([v,t,l])=>`<b>Sürüm ${v}</b> <s
 $('ynv').textContent='Sürüm '+VER;$('ynb').onclick=yeniAc;
 
 /* günün ayeti: 5 günlük dizi umut, motivasyon, umut, motivasyon, uyarı. Uyarının ertesi günü hep umut gelir. */
-const ayet=s=>{const n=Math.round(D(s)/864e5),b=Math.floor(n/5),p=n%5,L=k=>AYET.filter(x=>x.k===k),t=p===4?'K':p%2?'M':'U',l=L(t);return l[(t==='K'?b:2*b+(p>>1))%l.length]};
+const ayet=s=>{const n=Date.parse(s)/864e5,b=Math.floor(n/5),p=n%5,L=k=>AYET.filter(x=>x.k===k),t=p===4?'K':p%2?'M':'U',l=L(t);return l[(t==='K'?b:2*b+(p>>1))%l.length]};
 const ayetK=()=>{const v=typeof AYET!=='undefined'&&tab==='namaz'&&sel===today;$('ay').hidden=!v;if(!v)return;const x=ayet(today);$('ay').innerHTML=`${x.c?`<span class="dim">${esc(x.c)}:</span>`:''}<span class="m">${esc(x.s)}</span><span class="r"><b>${esc(x.r)}</b><u>Tamamı ve Arapçası</u></span>`};
 $('ay').onclick=()=>{const x=ayet(today);$('adh').textContent=x.r;$('adb').innerHTML=`<p class="ar" lang="ar">${esc(x.a)}</p>${x.c?`<p class="dim" style="text-align:center">${esc(x.c)}:</p>`:''}<p class="m">${esc(x.s)}</p><div class="as dim"><b>Elmalılı Hamdi Yazır'ın özgün ifadesi</b><br>${esc(x.m)}<br><br>Üstteki metin bu mealden günümüz Türkçesine sadeleştirildi.</div>`;ac('ad')};
 
