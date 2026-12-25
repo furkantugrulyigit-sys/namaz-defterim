@@ -397,7 +397,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('ky').hidd
 $('ky').onclick=async()=>{if(!ask)return;ask.prompt();const x=await ask.userChoice;ask=null;$('ky').hidden=true;if(x.outcome==='accepted')$('kur').hidden=true};
 $('kx').onclick=()=>{$('kur').hidden=true;try{sessionStorage.setItem('kur','1')}catch{}};
 if(app)navigator.storage?.persist?.().catch(()=>{})}
-/* sayaç: yalnızca "+1" gönderir. Kimlik, çerez, kayıt ya da cihaz bilgisi yollanmaz; cihazda sadece son sayılan gün tutulur. Rakamlar: sayac.html */
+/* sayaç: yalnızca "+1" gönderir. Kimlik, çerez, kayıt ya da cihaz bilgisi yollanmaz; cihazda sadece son sayılan gün tutulur. */
 const say=ilk=>{if(!location.hostname.endsWith('.github.io')||navigator.webdriver)return;const g=TR(Date.now()).slice(0,10),yolla=k=>fetch(`https://abacus.jasoncameron.dev/hit/namaz-defterim-web/${k}-${g}`,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).catch(()=>{});
  let yeni=true;try{yeni=localStorage.getItem('namaz-sayac')!==g;localStorage.setItem('namaz-sayac',g)}catch{}if(ilk||yeni)yolla('giris');if(yeni)yolla('cihaz')};
 say(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)say(false)});
