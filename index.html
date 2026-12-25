@@ -56,7 +56,7 @@ input{height:46px;width:100%;padding:0 12px;border:1.5px solid var(--line);borde
 <svg id="cl" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 70q30-34 74-22 26-32 70-14 30-8 44 16 30 2 40 20zM210 150q26-30 64-18 30-34 76-12 40-4 70 30zM-10 190q40-26 90-10 30-14 60 10z"/></svg>
 <svg id="orb" viewBox="0 0 210 210" aria-hidden="true"><defs><radialGradient id="hl"><stop stop-color="#fffbe6" stop-opacity=".95"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient></defs><circle cx="105" cy="105" r="104" fill="url(#hl)"/><path class="moon" d="M112 74a34 34 0 1 0 26 52 28 28 0 1 1-26-52z" fill="#fffdf2"/><circle class="sun" cx="105" cy="105" r="34" fill="#fff8d6"/></svg>
 <svg id="city" viewBox="0 0 760 72" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 72V60h70v-6q14-13 28 0v6h60v-6h26V24l4-16 4 16v30h30V30l4-16 4 16v22h14q4-14 22-18v-3q20-24 44-26V0h2v5q24 2 44 26v3q18 4 22 18h14V30l4-16 4 16v24h30V24l4-16 4 16v30h26v6h56v-5q18-17 36 0v5h64V48h5V34l3-12 3 12v14h5v6q18-20 38 0v6h110v12z"/></svg>
-<div class="in"><button id="kb" aria-label="Kıble bulucu"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fffaf0" stroke="#7a3410" stroke-width="2.500"/><path d="M24 8l7 18-7-4-7 4z" fill="#0a666c"/><rect x="19" y="30" width="10" height="9" fill="#3a1c08"/><path d="M19 33h10" stroke="#ffbf4d" stroke-width="1.500"/></svg>Kıble</button>
+<div class="in">
 <h1 id="ttl"></h1><p id="sub" style="margin-top:6px"></p>
 <button id="ay" hidden></button>
 <div id="cd"><p id="cl1"></p><div class="big num" id="cn" role="timer"></div><div class="row"><select id="il" aria-label="İl"></select><span id="cl2"></span></div></div>
@@ -66,13 +66,11 @@ input{height:46px;width:100%;padding:0 12px;border:1.5px solid var(--line);borde
 
 <main class="in">
 <style>.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips [aria-pressed=true]{background:var(--co);color:var(--on);border-color:var(--co)}</style>
-<style>#kb{position:absolute;right:16px;top:-6px;z-index:2;width:56px;min-height:72px;padding:0;font-size:13px;font-weight:800;line-height:1.2}#kb svg{display:block;width:48px;height:48px;margin:0 auto 2px}
-#ay{display:block;width:100%;margin-top:16px;padding:12px 14px;background:#fffaf0d9;border-radius:16px;text-align:left}#ay .m{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:17px;line-height:1.45;font-weight:600}#ay .r{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:14px;color:var(--dim)}#ay u{color:var(--tq);font-weight:800;text-underline-offset:3px}
+<style>#ay{display:block;width:100%;margin-top:16px;padding:12px 14px;background:#fffaf0d9;border-radius:16px;text-align:left}#ay .m{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:17px;line-height:1.45;font-weight:600}#ay .r{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:14px;color:var(--dim)}#ay u{color:var(--tq);font-weight:800;text-underline-offset:3px}
 #ad .ar{font:28px/1.9 Amiri,serif;direction:rtl;text-align:center;margin:4px 0 12px}#ad .m{font-size:19px;line-height:1.5;text-align:center;font-weight:600}#ad .as{margin:16px 0 18px;border-top:1px solid var(--line);padding-top:12px}
 .new{background:var(--tq);color:#fff;border-radius:16px;padding:16px;margin:8px 0 18px}.new .row{margin-top:12px}.new .go{background:#fff;color:var(--tq)}.new .out{border-color:#ffffff80}
 select.f{font:inherit;color:inherit;height:46px;width:100%;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;margin-top:4px}select.f:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
 dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(520px,calc(100% - 24px));max-height:88dvh;border-radius:20px;overflow:auto}dialog::backdrop{background:#2a1204b3}.dl{padding:20px 18px}.dl ul{margin:8px 0 18px;padding-left:20px;display:grid;gap:8px}
-#kd{width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;margin:0;background:linear-gradient(#fff0c9,#ffcf8a)}#kd .dl{max-width:520px;margin:auto;text-align:center;min-height:100dvh;display:flex;flex-direction:column;gap:12px;padding-top:calc(16px + env(safe-area-inset-top,0px))}#kd .row{justify-content:space-between}#dial{width:min(82vw,360px,52dvh);margin:0 auto;display:block}#dial text{font:700 15px Mulish,sans-serif;text-anchor:middle;fill:var(--ink)}#kd.ok #dial .face{fill:#d9f2e6;stroke:#0a666c}#kyon{font-size:24px}
 #toast{position:fixed;left:16px;right:16px;margin:auto;max-width:440px;bottom:calc(78px + env(safe-area-inset-bottom,0px));background:#3a1c08;color:#fff;border-radius:14px;padding:4px 16px;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:12px}#toast .link{color:#ffd684}
 </style>
 <div id="t-namaz"><div id="yn"></div><section id="nbody"></section></div>
@@ -137,10 +135,6 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(520px,
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo" class="link">Geri al</button></div>
 <dialog id="nd" aria-labelledby="ndh"><div class="dl"><h2 id="ndh">Neler değişti?</h2><div id="ndb"></div><button class="go" style="width:100%" data-cl="nd">Tamam</button></div></dialog>
 <dialog id="ad" aria-labelledby="adh"><div class="dl"><h2 id="adh"></h2><div id="adb"></div><button class="go" style="width:100%" data-cl="ad">Kapat</button></div></dialog>
-<dialog id="kd" aria-labelledby="kdh"><div class="dl"><div class="row"><h2 id="kdh" style="margin:0">Kıble</h2><button class="out" data-cl="kd">Kapat</button></div>
-<h2 id="kyon" style="margin:0" aria-live="polite"></h2>
-<svg id="dial" viewBox="0 0 300 300" role="img" aria-label="Kıble pusulası"><path d="M150 2l9 16h-18z" fill="#7a3410"/><g id="rose"><circle class="face" cx="150" cy="150" r="126" fill="#fffaf0" stroke="#7a3410" stroke-width="3"/><g id="tik" stroke="#7a3410"></g><text x="150" y="58" style="fill:#b8260f">K</text><text x="247" y="155">D</text><text x="150" y="253">G</text><text x="53" y="155">B</text><g id="sun"><circle cx="150" cy="24" r="13" fill="#ffb52e" stroke="#7a3410" stroke-width="2"/></g><g id="ok"><path d="M150 66l22 70-22-14-22 14z" fill="#0a666c"/><path d="M150 122v78" stroke="#0a666c" stroke-width="7" stroke-linecap="round"/><rect x="139" y="28" width="22" height="22" rx="2" fill="#3a1c08"/><path d="M139 35h22" stroke="#ffbf4d" stroke-width="3"/></g></g></svg>
-<p id="kn"></p><button id="kc" class="go">Canlı pusulayı başlat</button><p class="dim" id="ks"></p></div></dialog>
 <nav aria-label="Sekmeler"><div id="nav"></div></nav>
 
 <script src="ayet.js"></script>
@@ -172,7 +166,7 @@ const il=()=>cfg.city||'İstanbul',now=()=>{const s=TR(Date.now()).slice(0,10);r
 const fmt=(s,o)=>D(s).toLocaleDateString('tr-TR',o),tl=n=>n.toLocaleString('tr-TR',{style:'currency',currency:'TRY',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const range=(a,b)=>{const r=[];for(let s=a;s<=b;s=add(s,1))r.push(s);return r};
 /* Yenilikler: her güncellemede en üste yeni sürüm eklenir */
-const NEWS=[['1.1','25 Aralık 2026',['Kaza borcun otomatik hesaplanıyor. Kaza sekmesinde yaş, cinsiyet ve düzenli kıldığın süreyi girmen yeterli.','Ekranın en üstünde her gün bir ayet var. Dokununca Arapçası ve Elmalılı’nın özgün ifadesi açılır.','Sağ üstteki düğmeyle kıble yönünü bulabilirsin.','Hatim takibi yenilendi. Okuduğun yeri sayfa ya da cüz olarak kaydedebilir, 30 cüzü tabloda görebilirsin.','İstersen vitir kazasını da takip edebilirsin.','Yeni sürüm çıktığında uygulama içinde uyarı gösterilir.']],['1.0','25 Aralık 2026',['İlk sürüm: vakit takibi, kaza borcu, Kuran, sadaka ve raporlar.']]],VER=NEWS[0][0];
+const NEWS=[['1.2','25 Aralık 2026',['Kıble pusulası kaldırıldı.']],['1.1','25 Aralık 2026',['Kaza borcun otomatik hesaplanıyor. Kaza sekmesinde yaş, cinsiyet ve düzenli kıldığın süreyi girmen yeterli.','Ekranın en üstünde her gün bir ayet var. Dokununca Arapçası ve Elmalılı’nın özgün ifadesi açılır.','Sağ üstteki düğmeyle kıble yönünü bulabilirsin.','Hatim takibi yenilendi. Okuduğun yeri sayfa ya da cüz olarak kaydedebilir, 30 cüzü tabloda görebilirsin.','İstersen vitir kazasını da takip edebilirsin.','Yeni sürüm çıktığında uygulama içinde uyarı gösterilir.']],['1.0','25 Aralık 2026',['İlk sürüm: vakit takibi, kaza borcu, Kuran, sadaka ve raporlar.']]],VER=NEWS[0][0];
 const VT=['vitir','Vitir'],KV=()=>cfg.vitir?[...V,VT]:V;
 let days={},cfg={};let ready=false,col=null,today=now(),sel=today,tab='namaz',mode='w',ref=today;
 const dirty=new Set,busy=new Set;
@@ -266,27 +260,6 @@ const FA='#hes input,#hes select,#krf input,#krf select';let formF=null;
 const formAl=()=>({km,hx:hx&&{c:hx.c,m:hx.m},v:[...document.querySelectorAll(FA)].map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])});
 const formKoy=f=>{km=f.km||'s';if(f.hx)hx={...f.hx};for(const[i,v]of f.v||[]){const e=$(i);if(e)if(e.type==='checkbox')e.checked=v;else e.value=v}};
 
-/* kıble: gerçek kuzeye göre açı; pusula manyetik kuzeyi verdiği için Türkiye'de yaklaşık 6 derece eklenir */
-const SAPMA=6,yerK=()=>CT.find(c=>c[0]===il())||CT.find(c=>c[0]==='İstanbul');
-const kible=(la,lo)=>(Math.atan2(sn(39.8262-lo),cs(la)*tn(21.4225)-sn(la)*cs(39.8262-lo))/R+360)%360;
-const gunes=(t,la,lo)=>{const d=(t-Date.UTC(2000,0,1,12))/864e5,g=357.529+.98560028*d,L=280.459+.98564736*d+1.915*sn(g)+.02*sn(2*g),e=23.439,ra=Math.atan2(cs(e)*sn(L),cs(L))/R,dc=Math.asin(sn(e)*sn(L))/R,H=280.46062+360.98564737*d+lo-ra;
- return{alt:Math.asin(sn(la)*sn(dc)+cs(la)*cs(dc)*cs(H))/R,az:(Math.atan2(-cs(dc)*sn(H),sn(dc)*cs(la)-cs(dc)*sn(la)*cs(H))/R+360)%360}};
-$('tik').innerHTML=Array.from({length:36},(_,i)=>`<path d="M150 ${i%9?32:28}V38" transform="rotate(${i*10} 150 150)" stroke-width="${i%9?1:2.5}"/>`).join('');
-const YON=['kuzey','kuzeydoğu','doğu','güneydoğu','güney','güneybatı','batı','kuzeybatı'];
-let bas=null,dogru=false,ktm;const kiblK=()=>{const[n,la,lo]=yerK(),q=kible(la,lo),g=gunes(Date.now(),la,lo),up=g.alt>3;
- $('rose').setAttribute('transform',`rotate(${bas==null?0:-bas} 150 150)`);$('ok').setAttribute('transform',`rotate(${q} 150 150)`);$('sun').setAttribute('transform',`rotate(${g.az} 150 150)`);$('sun').style.display=up?'':'none';
- if(bas==null){$('kd').classList.remove('ok');$('kyon').textContent=`${n}: ${Math.round(q)}°, ${YON[Math.round(q/45)%8]}`;
-  $('kn').textContent=up?'Telefonu yere paralel tut. Kadrandaki sarı güneş işareti gerçek güneşin olduğu tarafa bakana kadar dön; yeşil ok kıbleyi gösterir. Güneşe doğrudan bakma, gölgen tam ters yöndedir.':'Güneş battığında kuzeyi bilmen gerekir: K harfini kuzeye çevir, yeşil ok kıbleyi gösterir.'}
- else{const f=((q-bas+540)%360)-180,o=Math.abs(f)<=4;if(o&&!dogru)navigator.vibrate?.(60);dogru=o;$('kd').classList.toggle('ok',o);$('kyon').textContent=o?'Kıbleye dönüksün':`${Math.abs(Math.round(f))}° ${f>0?'sağa':'sola'} dön`;$('kn').textContent='Telefonu yere paralel tut. Mıknatıslı kılıf, metal eşya ve araba pusulayı şaşırtır; şüphelenirsen telefonu havada 8 çizerek çevir.'}
- $('ks').textContent=`Seçili ile göre hesaplanır (${n}). İli ana ekrandan değiştirebilirsin.`};
-const pus=e=>{let b=null;if(e.webkitCompassHeading!=null&&e.webkitCompassHeading>=0)b=e.webkitCompassHeading;else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null)b=360-e.alpha;if(b==null)return;bas=(b+SAPMA+(screen.orientation?.angle||0)+360)%360;$('kc').hidden=true;if($('kd').open)kiblK()};
-const dinle=x=>{for(const t of['deviceorientationabsolute','deviceorientation'])(x?addEventListener:removeEventListener)(t,pus)};
-const kc=()=>{$('kc').hidden=false;$('kc').disabled=false;$('kc').textContent='Canlı pusulayı başlat'};
-const yok=()=>{$('kc').disabled=true;$('kc').textContent='Canlı pusula burada çalışmıyor'};
-$('kc').onclick=async()=>{$('kc').disabled=true;$('kc').textContent='Pusula aranıyor…';try{const p=await Promise.race([window.claude?.use?.('permissions'),new Promise(r=>setTimeout(r,3000))]);if(p){if(await p.state?.('motion')==='unavailable')return yok();await p.request(['motion'])}
- const o=window.DeviceOrientationEvent;if(o?.requestPermission&&await o.requestPermission()!=='granted')return yok();dinle(false);dinle(true);setTimeout(()=>{if(bas==null)yok()},2500)}catch{yok()}};
-$('kb').onclick=()=>{bas=null;dogru=false;kc();dinle(true);kiblK();ac('kd');clearInterval(ktm);ktm=setInterval(()=>{if(bas==null)kiblK()},30000)};
-$('kd').addEventListener('close',()=>{dinle(false);clearInterval(ktm)});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;if(x.cl)$(x.cl).close();else if('yn'in x)yeniAc();else if('ys'in x)gordu()});
 
 /* vakit sayacı */
