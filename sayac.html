@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Namaz defterim sayacı</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>body{margin:0;background:#fffaf0;color:#3a1c08;font:16px/1.5 system-ui,sans-serif}main{max-width:560px;margin:auto;padding:24px 16px 40px}h1{font-size:26px;margin:0 0 16px}.k{display:grid;grid-template-columns:1fr 1fr;gap:10px}.k div{background:#ffd684;border-radius:14px;padding:14px}.k b{display:block;font-size:34px;line-height:1.1}table{width:100%;border-collapse:collapse;margin:20px 0;font-variant-numeric:tabular-nums}td,th{padding:10px 4px;border-bottom:1px solid #dfb469;text-align:right}td:first-child,th:first-child{text-align:left}.d{color:#6e4a33;font-size:14px}</style></head><body><main>
+<h1>Günlük kullanım</h1><div class="k"><div>Ortalama giriş<b id="og">…</b></div><div>Ortalama cihaz<b id="oc">…</b></div></div>
+<table><thead><tr><th>Gün</th><th>Giriş</th><th>Cihaz</th></tr></thead><tbody id="t"></tbody></table>
+<p class="d" id="n">Yükleniyor…</p><p class="d">Ortalama, tamamlanan son 13 güne kadar hesaplanır; bugün ve sayacın başladığı ilk gün katılmaz. Cihaz, o gün en az bir kez açan telefon sayısıdır. İnternetsiz açılışlar sayılmaz.</p></main>
+<script>{
+const $=i=>document.getElementById(i),BAS='2026-12-25',B=new Date(Date.now()+108e5).toISOString().slice(0,10),L=[];for(let i=0;i<14;i++){const s=new Date(Date.parse(B)-i*864e5).toISOString().slice(0,10);if(s>=BAS)L.push(s)}
+const al=async(k,g)=>{const a='sayac-'+k+g;if(g<B)try{const x=localStorage.getItem(a);if(x!==null)return+x}catch{}
+ const r=await fetch(`https://abacus.jasoncameron.dev/get/namaz-defterim-web/${k}-${g}`,{cache:'no-store'});if(!r.ok&&r.status!==404)throw r.status;const v=r.status===404?0:Number((await r.json()).value)||0;if(g<B)try{localStorage.setItem(a,v)}catch{}return v};
+(async()=>{const R=await Promise.all(L.map(async g=>({g,a:await al('giris',g),c:await al('cihaz',g)})));
+ $('t').replaceChildren(...R.map(x=>{const r=document.createElement('tr');for(const v of[new Date(x.g+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'short'})+(x.g===B?' (sürüyor)':''),x.a,x.c]){const d=document.createElement('td');d.textContent=v.toLocaleString('tr-TR');r.append(d)}return r}));
+ const T=R.filter(x=>x.g<B&&x.g>BAS),o=k=>T.length?(T.reduce((t,x)=>t+x[k],0)/T.length).toLocaleString('tr-TR',{maximumFractionDigits:1}):'–';$('og').textContent=o('a');$('oc').textContent=o('c');$('n').textContent=T.length?`${T.length} tam günün ortalaması.`:'Ortalama için en az bir tam gün gerekiyor.'})().catch(()=>{$('n').textContent='Sayaca şu an ulaşılamıyor. Biraz sonra yenile.'})}
+</script></body></html>
